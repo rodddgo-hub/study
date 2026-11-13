@@ -88,7 +88,32 @@ def copythelist():
 
 
 #-------DICT FUNTIONS-----------
+"""
+---KEYS---
+   -keys()	Returns a list containing the dictionary's keys
+       -get()	Returns the value of the specified key
+       -pop()	Removes the element with the specified key
+       -setdefault()	Returns the value of the specified key. If the key does not exist: insert the key, with the specified value
 
+
+---VALUES---
+   -values()	Returns a list of all the values in the dictionary
+       -popitem()	Removes the last inserted key-value pair
+       -fromkeys()	Returns a dictionary with the specified keys and value
+       -items()	Returns a list containing a tuple for each key value pair
+       -update()	Updates the dictionary with the specified key-value pairs
+
+clear()	Removes all the elements from the dictionary
+copy()	Returns a copy of the dictionary
+"""
+dict_inicial = {}
+
+#1.0 UPDATE
+def updating_dict(chave, valor):
+    dict_inicial.update({chave:valor})
+    print(dict_inicial)
+
+updating_dict(0, "teste01")
 
 #-------JSON FUNTIONS-----------
 
