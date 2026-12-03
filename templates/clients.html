@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Clientes{% endblock %}
+
+{% block conteudo %}
+    <h1>CADASTRO DE CLIENTES</h1>
+
+    <form action="{{url_for('client.create_clients')}}" method="post" id="form-enviar-cliente" class="row gy-2 gx-3 align-items-center" >
+        <div class="col-auto">
+            <label class="visually-hidden" >Name</label>
+            <input type="text" class="form-control" id="autoSizingInput" placeholder="Nome do Cliente" name="nome" for="nome">
+        </div>
+        <div class="col-auto">
+            <label class="visually-hidden">Username</label>
+            <div class="input-group">
+            <div class="input-group-text">@</div>
+            <input type="text" name="username" for="username" class="form-control" id="autoSizingInputGroup" placeholder="Username">
+            </div>
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-primary">Submit</button>
+        </div>
+    </form>
+
+    {{ req_limpar_lista_users }}
+    {{nome_cliente}}
+    <div class="border overflow-auto">
+        <div class="d-xl-flex flex-sm-column p-2 justify-content-start align-items-center"> 
+            <ul class="list-group">
+                {% for req_email, req_nome in req_dict.get('pessoas').items() %}
+                <li class="list-group-item">
+                    <details>
+                        <summary>  {{ req_nome }}  </summary>
+                        <p>  {{ req_email }}  </p>
+                        <button>Editar</button>
+                        <button>Remover</button>
+                    </details>
+                </li>    
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+{% endblock conteudo %}
