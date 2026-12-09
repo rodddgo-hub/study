@@ -33,11 +33,50 @@
                         <summary>  {{ req_nome }}  </summary>
                         <p>  {{ req_email }}  </p>
                         <button>Editar</button>
-                        <button>Remover</button>
+                        <button type="button" data-email="{{ req_email }}">Remover</button>
+                        
                     </details>
                 </li>    
                 {% endfor %}
             </ul>
         </div>
     </div>
+
+
+    <script>
+        // 1. Seleciona todos os botões que têm o atributo data-email
+        const botoesRemover = document.querySelectorAll('[data-email]')
+
+        // 2. Para cada botão, registra um listener de clique
+        botoesRemover.forEach(botao => {
+            botao.addEventListener('click', () => {
+
+            // 3. Lê o email do botão clicado
+            const email = botao.dataset.email
+
+            // 4. Monta a URL da rota Flask
+            //    Precisa bater com: @route('/exclude/<email>') dentro do blueprint /clients
+            const url = `/clients/exclude/${encodeURIComponent(email)}`
+
+            // 5. Dispara o fetch
+            fetch(url, {
+                method: 'DELETE'
+            })
+                .then(resposta => {
+                // 6. Trata a resposta
+                if (resposta.ok) {
+                    // sucesso: recarrega a página (o Flask re-renderiza sem o item)
+                    location.reload()
+                } else {
+                    // falha: mostra o status HTTP
+                    alert('Falha ao excluir. Status: ' + resposta.status)
+                }
+                })
+                .catch(erro => {
+                console.error('Erro na requisição:', erro)
+                alert('Erro de rede ao tentar excluir')
+            })
+        })
+    })
+    </script>
 {% endblock conteudo %}

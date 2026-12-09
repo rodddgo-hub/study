@@ -65,6 +65,10 @@ def create_clients():
         return redirect(url_for('clients'))
     return redirect(url_for('clients',req_dict=_carregar_pessoas()))
 
-@client_route.route('/exclude', methods=['DELETE'])
+@client_route.route('/exclude/<email>', methods=['DELETE'])
 def del_clients():
-    ...
+    return f'{req_nome_del}'
+
+        
+
+ 
