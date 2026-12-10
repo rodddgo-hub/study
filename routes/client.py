@@ -66,8 +66,39 @@ def create_clients():
     return redirect(url_for('clients',req_dict=_carregar_pessoas()))
 
 @client_route.route('/exclude/<email>', methods=['DELETE'])
-def del_clients():
-    return f'{req_nome_del}'
+def del_clients(email):
+    if request.method == 'DELETE':
+        print(email)
+
+        try:
+            with open(db, "r+", encoding='utf-8') as arquivo:
+                json_to_dict = _carregar_pessoas()
+
+                json_att = json_to_dict
+                json_att['pessoas'].pop(email)
+
+                    
+                arquivo.seek(0)
+                arquivo.truncate() 
+                    
+                json.dump(json_to_dict, arquivo)
+                
+                cliente_dict = json_to_dict
+
+                return jsonify(
+                    {
+                    "user-removed": email,
+                    "status-code": 200,
+                    "message": "user was removed"
+                    })
+
+        except Exception as e:
+            return jsonify(
+                    {
+                    "status-code": 404,
+                    "message": e
+                    })
+        
 
         
 

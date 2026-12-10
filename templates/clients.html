@@ -65,11 +65,9 @@
                 .then(resposta => {
                 // 6. Trata a resposta
                 if (resposta.ok) {
-                    // sucesso: recarrega a página (o Flask re-renderiza sem o item)
                     location.reload()
                 } else {
-                    // falha: mostra o status HTTP
-                    alert('Falha ao excluir. Status: ' + resposta.status)
+                    alert(`Falha ao excluir o usuario ${email}. Status: ` + resposta.status)
                 }
                 })
                 .catch(erro => {
