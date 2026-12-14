@@ -27,7 +27,7 @@
     <div class="border overflow-auto">
         <div class="d-xl-flex flex-sm-column p-2 justify-content-start align-items-center"> 
             <ul class="list-group">
-                {% for req_email, req_nome in req_dict.get('pessoas').items() %}
+                {% for req_email, req_nome in req_dict.items() %}
                 <li class="list-group-item">
                     <details>
                         <summary>  {{ req_nome }}  </summary>

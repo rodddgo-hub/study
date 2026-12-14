@@ -3,7 +3,7 @@ import json
 
 client_route = Blueprint('client', __name__)
 
-db = "C:/Users/user/Desktop/PYTHON/y1.restapi_w_flask-writinginjson/pessoas.json"
+db = "database/pessoas.json"
     #return render_template('index.html')
 
 def _carregar_pessoas():
@@ -15,7 +15,7 @@ def _carregar_pessoas():
 
 @client_route.route('/')
 def list_clients():
-    return render_template('clients.html',req_dict=_carregar_pessoas())
+    return render_template('clients.html',req_dict=_carregar_pessoas().get('pessoas'))
     
     
 @client_route.route('/new', methods=['GET','POST'])
